@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Servan Erbey - Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(to bottom right, #111827, #1f2937, #111827);
+            color: #f3f4f6;
+            min-height: 100vh;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        }
+
+        /* Navigation */
+        .nav-bar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(17, 24, 39, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid #374151;
+            z-index: 1000;
+        }
+
+        .nav-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-brand {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #22d3ee;
+        }
+
+        .nav-links-desktop {
+            display: none;
+            gap: 2rem;
+        }
+
+        @media (min-width: 768px) {
+            .nav-links-desktop {
+                display: flex;
+            }
+        }
+
+        .nav-link {
+            background: none;
+            border: none;
+            color: #d1d5db;
+            cursor: pointer;
+            text-transform: capitalize;
+            transition: color 0.3s;
+            font-size: 1rem;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: #22d3ee;
+        }
+
+        .mobile-menu-btn {
+            display: block;
+            background: none;
+            border: none;
+            color: #d1d5db;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        @media (min-width: 768px) {
+            .mobile-menu-btn {
+                display: none;
+            }
+        }
+
+        .mobile-menu {
+            display: none;
+            background: rgba(17, 24, 39, 0.98);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid #374151;
+            padding: 1.5rem;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .mobile-menu.show {
+            display: flex;
+        }
+
+        .mobile-link {
+            background: none;
+            border: none;
+            color: #d1d5db;
+            cursor: pointer;
+            text-align: left;
+            padding: 0.75rem 1rem;
+            border-radius: 0.5rem;
+            text-transform: capitalize;
+            transition: all 0.3s;
+        }
+
+        .mobile-link:hover {
+            color: #22d3ee;
+            background: #1f2937;
+        }
+
+        /* Sections */
+        .section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 5rem 1.5rem;
+        }
+
+        .section-container {
+            max-width: 1000px;
+            width: 100%;
+        }
+
+        .section-container-wide {
+            max-width: 1400px;
+            width: 100%;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: #22d3ee;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            padding-top: 80px;
+        }
+
+        .hero-content {
+            text-align: center;
+            max-width: 1000px;
+        }
+
+        .hero-avatar-image {
+            display: inline-block;
+            width: 10rem;
+            height: 10rem;
+            border-radius: 50%;
+            overflow: hidden;
+            margin-bottom: 2rem;
+            border: 4px solid rgba(59, 130, 246, 0.5);
+            box-shadow: 0 10px 40px rgba(34, 211, 238, 0.3);
+        }
+
+        .hero-avatar-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hero-title {
+            font-size: 3rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            color: #22d3ee;
+        }
+
+        @media (min-width: 768px) {
+            .hero-title {
+                font-size: 4.5rem;
+            }
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: #9ca3af;
+            margin-bottom: 2rem;
+        }
+
+        @media (min-width: 768px) {
+            .hero-subtitle {
+                font-size: 1.5rem;
+            }
+        }
+
+        .btn-primary {
+            background: linear-gradient(to right, #3b82f6, #22d3ee);
+            color: white;
+            padding: 0.75rem 2rem;
+            border-radius: 9999px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1rem;
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 20px 25px -5px rgba(34, 211, 238, 0.5);
+        }
+
+        .btn-full {
+            width: 100%;
+        }
+
+        /* About Section */
+        .about-card {
+            background: rgba(31, 41, 55, 0.5);
+            backdrop-filter: blur(10px);
+            border-radius: 1rem;
+            padding: 2rem;
+            border: 1px solid #374151;
+        }
+
+        .about-text {
+            font-size: 1.125rem;
+            color: #d1d5db;
+            line-height: 1.75;
+            margin-bottom: 2rem;
+        }
+
+        .skills-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #22d3ee;
+            margin-bottom: 1.5rem;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        @media (min-width: 768px) {
+            .skills-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        .skill-card {
+            background: linear-gradient(to bottom right, #374151, #1f2937);
+            padding: 1rem;
+            border-radius: 0.5rem;
+            text-align: center;
+            border: 1px solid #4b5563;
+            transition: all 0.3s;
+        }
+
+        .skill-card:hover {
+            border-color: #22d3ee;
+            transform: scale(1.05);
+            box-shadow: 0 10px 15px -3px rgba(34, 211, 238, 0.2);
+        }
+
+        /* Projects Section */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        @media (min-width: 768px) {
+            .projects-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .projects-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        .project-card {
+            background: rgba(31, 41, 55, 0.5);
+            backdrop-filter: blur(10px);
+            border-radius: 1rem;
+            overflow: hidden;
+            border: 1px solid #374151;
+            transition: all 0.3s;
+        }
+
+        .project-card:hover {
+            border-color: #22d3ee;
+            transform: scale(1.05);
+            box-shadow: 0 20px 25px -5px rgba(34, 211, 238, 0.2);
+        }
+
+        .project-header {
+            height: 0.5rem;
+        }
+
+        .project-body {
+            padding: 1.5rem;
+        }
+
+        .project-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #22d3ee;
+            margin-bottom: 0.75rem;
+        }
+
+        .project-description {
+            color: #9ca3af;
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .tech-tag {
+            background: #374151;
+            color: #22d3ee;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+        }
+
+        /* CV Section */
+        .cv-card {
+            background: rgba(31, 41, 55, 0.5);
+            backdrop-filter: blur(10px);
+            border-radius: 1rem;
+            padding: 2rem;
+            border: 1px solid #374151;
+        }
+
+        .cv-section-block {
+            margin-bottom: 2rem;
+        }
+
+        .cv-section-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #22d3ee;
+            margin-bottom: 1rem;
+        }
+
+        .cv-item {
+            background: rgba(55, 65, 81, 0.5);
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            border: 1px solid #4b5563;
+            margin-bottom: 1rem;
+        }
+
+        .cv-item h4 {
+            font-size: 1.25rem;
+            font-weight: bold;
+            color: #f3f4f6;
+        }
+
+        .cv-place {
+            color: #22d3ee;
+            margin-top: 0.25rem;
+        }
+
+        .cv-date {
+            color: #9ca3af;
+            margin-top: 0.25rem;
+        }
+
+        .cv-list {
+            margin-top: 0.75rem;
+            margin-left: 1.5rem;
+            color: #d1d5db;
+        }
+
+        .cv-list li {
+            margin-bottom: 0.5rem;
+        }
+
+        .cv-projects-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+        }
+
+        @media (min-width: 768px) {
+            .cv-projects-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .cv-project-mini {
+            background: rgba(55, 65, 81, 0.5);
+            border-radius: 0.5rem;
+            padding: 1rem;
+            border: 1px solid #4b5563;
+        }
+
+        .cv-project-mini h4 {
+            font-weight: bold;
+            color: #f3f4f6;
+            margin-bottom: 0.25rem;
+        }
+
+        .cv-project-mini p {
+            font-size: 0.875rem;
+            color: #9ca3af;
+        }
+
+        .cv-download {
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        /* Game Section */
+        .game-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        @media (min-width: 768px) {
+            .game-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .game-clicker-panel, .game-upgrades-panel {
+            background: rgba(31, 41, 55, 0.5);
+            backdrop-filter: blur(10px);
+            border-radius: 1rem;
+            padding: 2rem;
+            border: 1px solid #374151;
+        }
+
+        .game-stats {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .game-stats h3 {
+            font-size: 1.875rem;
+            font-weight: bold;
+            color: #22d3ee;
+            margin-bottom: 0.5rem;
+        }
+
+        .click-count {
+            font-size: 3.75rem;
+            font-weight: bold;
+            color: #22d3ee;
+        }
+
+        .game-stats p {
+            color: #9ca3af;
+            margin-top: 0.5rem;
+        }
+
+        .auto-info {
+            color: #34d399 !important;
+        }
+
+        .clicker-button-container {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .clicker-button {
+            width: 12rem;
+            height: 12rem;
+            background: linear-gradient(to bottom right, #3b82f6, #22d3ee);
+            border-radius: 50%;
+            border: none;
+            font-size: 4rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 25px 50px -12px rgba(34, 211, 238, 0.5);
+        }
+
+        .clicker-button:hover {
+            transform: scale(1.1);
+        }
+
+        .clicker-button:active {
+            transform: scale(0.95);
+        }
+
+        .game-hint {
+            text-align: center;
+            color: #9ca3af;
+            font-size: 0.875rem;
+        }
+
+        .upgrades-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #22d3ee;
+            margin-bottom: 1.5rem;
+        }
+
+        .upgrades-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .upgrade-btn {
+            width: 100%;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            border: 1px solid;
+            text-align: left;
+            transition: all 0.3s;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .upgrade-btn.available {
+            background: #374151;
+            border-color: #22d3ee;
+        }
+
+        .upgrade-btn.available:hover {
+            background: #4b5563;
+        }
+
+        .upgrade-btn.locked {
+            background: rgba(55, 65, 81, 0.5);
+            border-color: #4b5563;
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .upgrade-btn.owned {
+            background: rgba(16, 185, 129, 0.3);
+            border-color: #10b981;
+        }
+
+        .upgrade-btn:disabled {
+            cursor: not-allowed;
+        }
+
+        .upgrade-info {
+            flex: 1;
+        }
+
+        .upgrade-name {
+            font-weight: bold;
+            color: #f3f4f6;
+            margin-bottom: 0.25rem;
+        }
+
+        .upgrade-desc {
+            font-size: 0.875rem;
+            color: #9ca3af;
+        }
+
+        .upgrade-owned-count {
+            font-size: 0.875rem;
+            color: #a78bfa;
+            margin-top: 0.25rem;
+        }
+
+        .upgrade-cost {
+            text-align: right;
+        }
+
+        .upgrade-cost span {
+            color: #22d3ee;
+            font-weight: bold;
+        }
+
+        .owned {
+            color: #10b981 !important;
+            font-weight: bold;
+        }
+
+        /* Contact Section */
+        .contact-card {
+            background: rgba(31, 41, 55, 0.5);
+            backdrop-filter: blur(10px);
+            border-radius: 1rem;
+            padding: 2rem;
+            border: 1px solid #374151;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .social-icon {
+            background: #374151;
+            padding: 1rem;
+            border-radius: 9999px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+            color: #f3f4f6;
+            transition: all 0.3s;
+        }
+
+        .social-icon:hover {
+            background: #22d3ee;
+            transform: scale(1.1);
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .form-group label {
+            color: #9ca3af;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            background: #374151;
+            border: 1px solid #4b5563;
+            border-radius: 0.5rem;
+            padding: 0.75rem 1rem;
+            color: #f3f4f6;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #22d3ee;
+        }
+
+        .form-group textarea {
+            resize: none;
+        }
+
+        /* Footer */
+        .footer {
+            background: #111827;
+            border-top: 1px solid #374151;
+            padding: 2rem;
+            text-align: center;
+            color: #9ca3af;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav-bar">
+        <div class="nav-content">
+            <div class="nav-brand">SE</div>
+            
+            <!-- Desktop Menu -->
+            <div class="nav-links-desktop">
+                <button class="nav-link" onclick="scrollToSection('home')">home</button>
+                <button class="nav-link" onclick="scrollToSection('about')">about</button>
+                <button class="nav-link" onclick="scrollToSection('projects')">projects</button>
+                <button class="nav-link" onclick="scrollToSection('cv')">CV</button>
+                <button class="nav-link" onclick="scrollToSection('game')">game</button>
+                <button class="nav-link" onclick="scrollToSection('contact')">contact</button>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button class="mobile-menu-btn" onclick="toggleMenu()">
+                <span id="menu-icon">☰</span>
+            </button>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div class="mobile-menu" id="mobile-menu">
+            <button class="mobile-link" onclick="scrollToSection('home')">home</button>
+            <button class="mobile-link" onclick="scrollToSection('about')">about</button>
+            <button class="mobile-link" onclick="scrollToSection('projects')">projects</button>
+            <button class="mobile-link" onclick="scrollToSection('cv')">CV</button>
+            <button class="mobile-link" onclick="scrollToSection('game')">game</button>
+            <button class="mobile-link" onclick="scrollToSection('contact')">contact</button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="section hero-section">
+        <div class="hero-content">
+            <div class="hero-avatar-image">
+                <img src="image/ServanErbey.jpg" alt="Servan Erbey" />
+            </div>
+            <h1 class="hero-title">Hello, I'm Servan Erbey</h1>
+            <p class="hero-subtitle">Software Engineering Student</p>
+            <button class="btn-primary" onclick="scrollToSection('projects')">
+                View My Projects
+            </button>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section about-section">
+        <div class="section-container">
+            <h2 class="section-title">About Me</h2>
+            <div class="about-card">
+                <p class="about-text">
+                    I'm a 4th-year Software Engineering student at Beykent University, with a strong focus on banking systems, data structures and algorithms, and software design principles.
+                    <br><br>
+                    Outside of development, I'm interested in electric guitar, photography, and long-distance cycling, which help me maintain creativity and discipline. I value clear thinking, consistency, and continuous improvement, and approach every project with a balance of technical precision and practical problem-solving.
+                </p>
+                <h3 class="skills-title">Skills & Technologies</h3>
+                <div class="skills-grid">
+                    <div class="skill-card">Java</div>
+                    <div class="skill-card">C++</div>
+                    <div class="skill-card">Python</div>
+                    <div class="skill-card">.NET (C#)</div>
+                    <div class="skill-card">Spring Boot</div>
+                    <div class="skill-card">MySQL</div>
+                    <div class="skill-card">IoT</div>
+                    <div class="skill-card">AI/ML</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="section projects-section">
+        <div class="section-container-wide">
+            <h2 class="section-title">My Projects</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-header" style="background: linear-gradient(to right, #3b82f6, #22d3ee);"></div>
+                    <div class="project-body">
+                        <h3 class="project-title">EduBank</h3>
+                        <p class="project-description">A comprehensive banking application built with Spring Boot and MySQL, featuring account management, transactions, and secure authentication.</p>
+                        <div class="project-tags">
+                            <span class="tech-tag">Java</span>
+                            <span class="tech-tag">Spring Boot</span>
+                            <span class="tech-tag">MySQL</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-header" style="background: linear-gradient(to right, #10b981, #34d399);"></div>
+                    <div class="project-body">
+                        <h3 class="project-title">BloomAI</h3>
+                        <p class="project-description">An intelligent IoT-based plant care system using AI/ML to monitor and optimize plant health through sensor data analysis.</p>
+                        <div class="project-tags">
+                            <span class="tech-tag">Python</span>
+                            <span class="tech-tag">AI/ML</span>
+                            <span class="tech-tag">IoT</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-header" style="background: linear-gradient(to right, #a855f7, #ec4899);"></div>
+                    <div class="project-body">
+                        <h3 class="project-title">Movie Page</h3>
+                        <p class="project-description">A dynamic movie catalog web application built with ASP.NET MVC, featuring CRUD operations and LINQ queries for data management.</p>
+                        <div class="project-tags">
+                            <span class="tech-tag">C#</span>
+                            <span class="tech-tag">.NET MVC</span>
+                            <span class="tech-tag">LINQ</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-header" style="background: linear-gradient(to right, #f59e0b, #f97316);"></div>
+                    <div class="project-body">
+                        <h3 class="project-title">AnucVC</h3>
+                        <p class="project-description">A real-time communication platform inspired by Discord, featuring user authentication, live chat, and modern UI design.</p>
+                        <div class="project-tags">
+                            <span class="tech-tag">Blazor</span>
+                            <span class="tech-tag">SignalR</span>
+                            <span class="tech-tag">WebSocket</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CV Section -->
+    <section id="cv" class="section cv-section">
+        <div class="section-container">
+            <h2 class="section-title">My Resume</h2>
+            <div class="cv-card">
+                <div class="cv-section-block">
+                    <h3 class="cv-section-title">Education</h3>
+                    <div class="cv-item">
+                        <h4>Bachelor of Software Engineering</h4>
+                        <p class="cv-place">Istanbul Beykent University</p>
+                        <p class="cv-date">2021 - 2026 (Expected) • 4th Year</p>
+                    </div>
+                    <div class="cv-item">
+                        <h4>High School</h4>
+                        <p class="cv-place">Seval Ahmet Çetin Science High School</p>
+                        <p class="cv-date">2017 - 2021</p>
+                    </div>
+                </div>
+
+                <div class="cv-section-block">
+                    <h3 class="cv-section-title">Key Projects</h3>
+                    <div class="cv-projects-grid">
+                        <div class="cv-project-mini">
+                            <h4>EduBank</h4>
+                            <p>Banking app with Spring Boot & MySQL</p>
+                        </div>
+                        <div class="cv-project-mini">
+                            <h4>BloomAI</h4>
+                            <p>IoT plant care with AI/ML</p>
+                        </div>
+                        <div class="cv-project-mini">
+                            <h4>Movie Page</h4>
+                            <p>ASP.NET MVC web application</p>
+                        </div>
+                        <div class="cv-project-mini">
+                            <h4>AnucVC</h4>
+                            <p>Discord-like real-time chat app built with WebSockets</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cv-download">
+                    <button class="btn-primary" onclick="downloadCV()">
+                        📥 Download CV (PDF)
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Game Section -->
+    <section id="game" class="section game-section">
+        <div class="section-container-wide">
+            <h2 class="section-title">Click Master 🎮</h2>
+            <div class="game-grid">
+                <div class="game-clicker-panel">
+                    <div class="game-stats">
+                        <h3>Total Clicks</h3>
+                        <div class="click-count" id="click-count">0</div>
+                        <p>Click Power: +<span id="click-power">1</span> per click</p>
+                        <p class="auto-info" id="auto-info" style="display: none;">Auto: +<span id="auto-count">0</span>/sec</p>
+                    </div>
+
+                    <div class="clicker-button-container">
+                        <button class="clicker-button" onclick="handleClick()">
+                            ⚡
+                        </button>
+                    </div>
+
+                    <p class="game-hint">Click the button to earn points!</p>
+                </div>
+
+                <div class="game-upgrades-panel">
+                    <h3 class="upgrades-title">🏆 Upgrades Shop</h3>
+                    <div class="upgrades-list">
+                        <button class="upgrade-btn locked" id="upgrade-double" onclick="purchaseUpgrade('double')">
+                            <div class="upgrade-info">
+                                <div class="upgrade-name">Double Click Power</div>
+                                <div class="upgrade-desc">Click power: 1 → 2</div>
+                            </div>
+                            <div class="upgrade-cost">
+                                <span>10 clicks</span>
+                            </div>
+                        </button>
+
+                        <button class="upgrade-btn locked" id="upgrade-quad" onclick="purchaseUpgrade('quad')">
+                            <div class="upgrade-info">
+                                <div class="upgrade-name">Quad Click Power</div>
+                                <div class="upgrade-desc">Click power: 2 → 4</div>
+                            </div>
+                            <div class="upgrade-cost">
+                                <span>50 clicks</span>
+                            </div>
+                        </button>
+
+                        <button class="upgrade-btn locked" id="upgrade-octo" onclick="purchaseUpgrade('octo')">
+                            <div class="upgrade-info">
+                                <div class="upgrade-name">Octo Click Power</div>
+                                <div class="upgrade-desc">Click power: 4 → 8</div>
+                            </div>
+                            <div class="upgrade-cost">
+                                <span>200 clicks</span>
+                            </div>
+                        </button>
+
+                        <button class="upgrade-btn locked" id="upgrade-auto" onclick="purchaseUpgrade('auto')">
+                            <div class="upgrade-info">
+                                <div class="upgrade-name">📈 Auto-Clicker</div>
+                                <div class="upgrade-desc">+1 click per second</div>
+                                <div class="upgrade-owned-count" id="auto-owned" style="display: none;">Owned: 0</div>
+                            </div>
+                            <div class="upgrade-cost">
+                                <span id="auto-cost">100 clicks</span>
+                            </div>
+                        </button>
+
+                        <button class="upgrade-btn locked" id="upgrade-mega" onclick="purchaseUpgrade('mega')">
+                            <div class="upgrade-info">
+                                <div class="upgrade-name">⚡ MEGA CLICK ⚡</div>
+                                <div class="upgrade-desc">Click power: 8 → 20</div>
+                            </div>
+                            <div class="upgrade-cost">
+                                <span>500 clicks</span>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section contact-section">
+        <div class="section-container">
+            <h2 class="section-title">Get in Touch</h2>
+            <div class="contact-card">
+                <div class="social-links">
+                    <a href="https://github.com/SrvnWho" target="_blank" class="social-icon">
+                        <span>🔗</span> GitHub
+                    </a>
+                    <a href="https://www.linkedin.com/in/servan-erbey-415bbb2b7" target="_blank" class="social-icon">
+                        <span>💼</span> LinkedIn
+                    </a>
+                    <a href="https://www.instagram.com/srvn_who" target="_blank" class="social-icon">
+                        <span>📷</span> Instagram
+                    </a>
+                </div>
+
+                <div class="contact-form">
+                    <div class="form-group">
+                        <label>Name</label>
+                        <input type="text" id="contact-name" placeholder="Your name" />
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="contact-email" placeholder="your.email@example.com" />
+                    </div>
+                    <div class="form-group">
+                        <label>Message</label>
+                        <textarea id="contact-message" rows="5" placeholder="Your message..."></textarea>
+                    </div>
+                    <button class="btn-primary btn-full" onclick="sendMessage()">
+                        Send Message
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2024 Servan Erbey. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Game State
+        let clickCount = 0;
+        let clickPower = 1;
+        let autoClickerCount = 0;
+        let upgrades = {
+            double: false,
+            quad: false,
+            octo: false,
+            mega: false
+        };
+
+        // Mobile Menu Toggle
+        function toggleMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('menu-icon');
+            menu.classList.toggle('show');
+            icon.textContent = menu.classList.contains('show') ? '✕' : '☰';
+        }
+
+        // Smooth Scroll
+        function scrollToSection(sectionId) {
+            const element = document.getElementById(sectionId);
+            const navHeight = 80;
+            const elementPosition = element.getBoundingClientRect().top;
+            const offsetPosition = elementPosition + window.pageYOffset - navHeight;
+
+            window.scrollTo({
+                top: offsetPosition,
+                behavior: 'smooth'
+            });
+
+            // Close mobile menu
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('menu-icon');
+            menu.classList.remove('show');
+            icon.textContent = '☰';
+        }
+
+        // Game Functions
+        function handleClick() {
+            clickCount += clickPower;
+            updateGameUI();
+        }
+
+        function purchaseUpgrade(type) {
+            if (type === 'double' && clickCount >= 10 && !upgrades.double) {
+                clickCount -= 10;
+                clickPower = 2;
+                upgrades.double = true;
+                updateUpgradeButton('upgrade-double', true);
+            } else if (type === 'quad' && clickCount >= 50 && !upgrades.quad) {
+                clickCount -= 50;
+                clickPower = 4;
+                upgrades.quad = true;
+                updateUpgradeButton('upgrade-quad', true);
+            } else if (type === 'octo' && clickCount >= 200 && !upgrades.octo) {
+                clickCount -= 200;
+                clickPower = 8;
+                upgrades.octo = true;
+                updateUpgradeButton('upgrade-octo', true);
+            } else if (type === 'auto') {
+                const cost = 100 + (autoClickerCount * 50);
+                if (clickCount >= cost) {
+                    clickCount -= cost;
+                    autoClickerCount++;
+                    document.getElementById('auto-owned').style.display = 'block';
+                    document.getElementById('auto-owned').textContent = `Owned: ${autoClickerCount}`;
+                    document.getElementById('auto-cost').textContent = `${100 + (autoClickerCount * 50)} clicks`;
+                    document.getElementById('auto-info').style.display = 'block';
+                }
+            } else if (type === 'mega' && clickCount >= 500 && !upgrades.mega) {
+                clickCount -= 500;
+                clickPower = 20;
+                upgrades.mega = true;
+                updateUpgradeButton('upgrade-mega', true);
+            }
+            updateGameUI();
+        }
+
+        function updateUpgradeButton(id, owned) {
+            const btn = document.getElementById(id);
+            if (owned) {
+                btn.className = 'upgrade-btn owned';
+                btn.disabled = true;
+                const costSpan = btn.querySelector('.upgrade-cost span');
+                costSpan.className = 'owned';
+                costSpan.textContent = '✓ Owned';
+            }
+        }
+
+        function updateGameUI() {
+            document.getElementById('click-count').textContent = clickCount;
+            document.getElementById('click-power').textContent = clickPower;
+            document.getElementById('auto-count').textContent = autoClickerCount;
+
+            // Update upgrade buttons
+            updateUpgradeAvailability('upgrade-double', 10, upgrades.double);
+            updateUpgradeAvailability('upgrade-quad', 50, upgrades.quad);
+            updateUpgradeAvailability('upgrade-octo', 200, upgrades.octo);
+            updateUpgradeAvailability('upgrade-auto', 100 + (autoClickerCount * 50), false);
+            updateUpgradeAvailability('upgrade-mega', 500, upgrades.mega);
+        }
+
+        function updateUpgradeAvailability(id, cost, owned) {
+            const btn = document.getElementById(id);
+            if (owned) return; // Already owned
+            
+            if (clickCount >= cost) {
+                btn.className = 'upgrade-btn available';
+                btn.disabled = false;
+            } else {
+                btn.className = 'upgrade-btn locked';
+                btn.disabled = true;
+            }
+        }
+
+        // Auto-clicker
+        setInterval(() => {
+            if (autoClickerCount > 0) {
+                clickCount += autoClickerCount;
+                updateGameUI();
+            }
+        }, 1000);
+
+        // CV Download
+        function downloadCV() {
+            const link = document.createElement('a');
+            link.href = 'file/Servan Erbey CV.pdf';
+            link.download = 'Servan_Erbey_CV.pdf';
+            link.click();
+        }
+
+        // Contact Form
+        function sendMessage() {
+            const name = document.getElementById('contact-name').value;
+            const email = document.getElementById('contact-email').value;
+            const message = document.getElementById('contact-message').value;
+
+            if (!name || !email) {
+                alert('Please fill in your name and email!');
+                return;
+            }
+
+            alert(`Message sent! (Demo)\nName: ${name}\nEmail: ${email}\n\nTo make this functional, integrate with a backend service or email API like EmailJS, Formspree, or Netlify Forms.`);
+            
+            // Clear form
+            document.getElementById('contact-name').value = '';
+            document.getElementById('contact-email').value = '';
+            document.getElementById('contact-message').value = '';
+        }
+
+        // Active section highlighting on scroll
+        window.addEventListener('scroll', () => {
+            const sections = ['home', 'about', 'projects', 'cv', 'game', 'contact'];
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            sections.forEach((sectionId, index) => {
+                const section = document.getElementById(sectionId);
+                if (section) {
+                    const rect = section.getBoundingClientRect();
+                    if (rect.top <= 100 && rect.bottom >= 100) {
+                        navLinks.forEach(link => link.classList.remove('active'));
+                        navLinks[index].classList.add('active');
+                    }
+                }
+            });
+        });
+
+        // Initialize game UI
+        updateGameUI();
+    </script>
+</body>
+</html>
